@@ -67,7 +67,7 @@ def build_graph(mapa): # Contrução do Grafo
                     
     return grafo
 
-def marcar_caminho(mapa,caminho,colunas):
+def marcar_caminho(mapa, caminho, colunas):
     novo = [list(linha) for linha in mapa] 
 
     if not caminho:
@@ -81,31 +81,31 @@ def marcar_caminho(mapa,caminho,colunas):
 
     return novo
 
-def reconstruir_caminho(prev,inicio,fim):
+def reconstruir_caminho(prev, start, end):
     caminho = []
-    atual = fim
+    atual = end
 
     while atual is not None:
         caminho.append(atual)
-        if atual == inicio:
+        if atual == start:
             break
         atual = prev[atual]
 
-    if len(caminho) == 0 or caminho[-1] != inicio:
+    if len(caminho) == 0 or caminho[-1] != start:
         return []
 
     caminho.reverse()
     return caminho
 
-def reconstruir_caminho_floyd(prev, inicio,fim):
-    if prev[inicio][fim] is None:
+def reconstruir_caminho_floyd(prev, start, end):
+    if prev[start][end] is None:
         return []
 
-    caminho = [fim]
-    atual = fim
+    caminho = [end]
+    atual = end
 
-    while atual != inicio:
-        atual = prev[inicio][atual]
+    while atual != start:
+        atual = prev[start][atual]
         if atual is None:
             return []
         caminho.append(atual)
@@ -113,12 +113,12 @@ def reconstruir_caminho_floyd(prev, inicio,fim):
     caminho.reverse()
     return caminho
 
-def salvar_mapa(caminho_arquivo,mapa):
+def salvar_mapa(caminho_arquivo, mapa):
     with open(caminho_arquivo, "w", encoding="utf-8") as f:
         for linha in mapa:
             f.write("".join(linha) + "\n")
 
-def rodar_algoritmo(nome,func,grafo,s,t,mapa,colunas, arquivo_saida):
+def rodar_algoritmo(nome, func, grafo, s, t, mapa, colunas, arquivo_saida):
     print(f"Algoritmo de {nome}: ")
     inicio = time.time()
     dist, prev = func(grafo,s)
@@ -138,7 +138,7 @@ def rodar_algoritmo(nome,func,grafo,s,t,mapa,colunas, arquivo_saida):
     print(f"Tempo execução: {fim - inicio: .6} s")
     print("-" * 55)
 
-def rodar_floyd(grafo,s,t,mapa,colunas,arquivo_saida,limite_vertices = 2500):
+def rodar_floyd(grafo, s, t, mapa, colunas, arquivo_saida,limite_vertices = 2500):
     n = grafo.numVertices
     print("Algoritmo de Floyd Warshall:")
 
