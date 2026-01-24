@@ -7,7 +7,7 @@ def floyd_warshall(grafo):
 
      for i in range(n) :
         dist[i][i] = 0
-        dist[i][i] = i
+        prev[i][i] = i
 
         for u in range(n) : 
             for(v,peso) in grafo.vizinhos(u):
