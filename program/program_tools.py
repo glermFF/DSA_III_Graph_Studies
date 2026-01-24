@@ -1,4 +1,3 @@
-import sys
 import time
 
 import adjacency_list as adjacency_list
@@ -15,7 +14,6 @@ def read_map(arquivo): # Leitura do Mapa
         for i in range(len(lines)):
             lines[i] = lines[i].strip()
 
-            print(lines[i])
         f.close()
 
     start = None
@@ -45,7 +43,6 @@ def build_graph(mapa): # Contrução do Grafo
     cols = len(mapa[0])
     v_num = rows * cols
 
-    #grafo = adjacency_matrix.MatrizAdjacencias(v_num)
     grafo = adjacency_list.ListaAdjacencias(v_num)
     moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
