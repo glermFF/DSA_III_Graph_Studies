@@ -21,7 +21,7 @@ O seguinte repositório tem como intuito registrar o que foi aprendido durante a
 ## Códigos de Programção:
 
 A respeito de programas que utilizam, principalmente, os algoritmos de caminho mínimo, deixarei disponibilizado o código relacionado ao 
-projeto deixado como desafio feito pelo professor para aplicarmos em nossos entendimentos sobre o que foi aprendido na teoria.
+projeto elaborado como desafio pelo professor para aplicarmos o que foi apresentado em sala.
 
 **Sobre:** Elaborar um programa computacional que tem como entrada um arquivo .txt com coordenadas de um mapa bidimensional. As coordenadas
 serão indicadas por determinado conjunto de caracteres que apresentam dicas sobre tipo de terreno, obstáculos, pontos inicias e finais.
