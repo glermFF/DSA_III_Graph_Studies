@@ -14,11 +14,10 @@ def read_map(arquivo): # Leitura do Mapa
         for i in range(len(lines)):
             lines[i] = lines[i].strip()
 
-        f.close()
-
     start = None
     end = None
 
+    # Varre o mapa linha a linha para encontrar 'I' e 'F'
     for i in range(len(lines)):
         for j in range(len(lines[i])):
             if lines[i][j] == 'I':
@@ -28,10 +27,11 @@ def read_map(arquivo): # Leitura do Mapa
 
     return lines, start, end
 
-def v_position(i,j,colunas):
+def v_position(i,j,colunas): #Converte coordenadas 2D (i, j) em índice de vértice linear
     return i * colunas + j
 
-def build_graph(mapa): # Contrução do Grafo
+def build_graph(mapa): # Contrução do Grafo pelo mapa de entrada   
+
     PESO = {
         "G":1,
         "S":3,
@@ -43,12 +43,16 @@ def build_graph(mapa): # Contrução do Grafo
     cols = len(mapa[0])
     v_num = rows * cols
 
+    # Grafo baseado em lista de adjacências
     grafo = adjacency_list.ListaAdjacencias(v_num)
+
+    # Movimentos possíveis: cima, baixo, esquerda, direita
     moves = [(-1, 0), (1, 0), (0, -1), (0, 1)]
 
     for i in range(rows):
         for j in range(cols):
             current_cell = mapa[i][j]
+            # Pula paredes
             if current_cell == '#':
                 continue
 
@@ -63,16 +67,19 @@ def build_graph(mapa): # Contrução do Grafo
                     
                     v = di * cols + dj
                     weight = PESO[neighbor_cell]
+                    # adiciona aresta direcionada u -> v com peso
                     grafo.addAresta(u, v, weight)
                     
     return grafo
 
-def marcar_caminho(mapa, caminho, colunas):
+def marcar_caminho(mapa, caminho, colunas): #Marca o caminho encontrado no mapa substituindo as células do caminho por '*'
+
     novo = [list(linha) for linha in mapa] 
 
     if not caminho:
         return novo
 
+    # Ignora primeiro e último (I e F)
     for v in caminho[1:-1]:
         i = v // colunas
         j = v % colunas
@@ -81,7 +88,8 @@ def marcar_caminho(mapa, caminho, colunas):
 
     return novo
 
-def reconstruir_caminho(prev, start, end):
+def reconstruir_caminho(prev, start, end): #Reconstrói o caminho de `start` até `end` a partir do vetor `prev`
+
     caminho = []
     atual = end
 
@@ -91,13 +99,15 @@ def reconstruir_caminho(prev, start, end):
             break
         atual = prev[atual]
 
+    # Verifica se alcançou a origem
     if len(caminho) == 0 or caminho[-1] != start:
         return []
 
     caminho.reverse()
     return caminho
 
-def reconstruir_caminho_floyd(prev, start, end):
+def reconstruir_caminho_floyd(prev, start, end): #Reconstrói caminho entre `start` e `end` usando a matriz `prev` retornada no Floyd-Warshall
+        
     if prev[start][end] is None:
         return []
 
@@ -113,17 +123,19 @@ def reconstruir_caminho_floyd(prev, start, end):
     caminho.reverse()
     return caminho
 
-def salvar_mapa(caminho_arquivo, mapa):
+def salvar_mapa(caminho_arquivo, mapa): #Salva o mapa (lista de listas de chars) em um arquivo de saída
     with open(caminho_arquivo, "w", encoding="utf-8") as f:
         for linha in mapa:
             f.write("".join(linha) + "\n")
 
-def rodar_algoritmo(nome, func, grafo, s, t, mapa, colunas, arquivo_saida):
+def rodar_algoritmo(nome, func, grafo, s, t, mapa, colunas, arquivo_saida): #Executa algoritmo de caminho (Dijkstra, Bellman-Ford)
+    
     print(f"Algoritmo de {nome}: ")
     inicio = time.time()
     dist, prev = func(grafo,s)
     fim = time.time()
 
+    # Se distância é infinita, não há caminho
     if dist[t] == float("inf"):
         print ("Custo:Infinito")
         print(f"Tempo de execução: {fim - inicio: .6f} s")
@@ -139,6 +151,7 @@ def rodar_algoritmo(nome, func, grafo, s, t, mapa, colunas, arquivo_saida):
     print("-" * 55)
 
 def rodar_floyd(grafo, s, t, mapa, colunas, arquivo_saida,limite_vertices = 2500):
+    
     n = grafo.numVertices
     print("Algoritmo de Floyd Warshall:")
 
